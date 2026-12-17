@@ -35,6 +35,8 @@ Search open and recent chats via the `chats` keyword. <kbd>↩</kbd> switches to
 
 ![Searching chats](gallery/images/chats.png)
 
+The `cmux` keyword does both from one list. With nothing typed it shows Open cmux (so ↩ still opens the app), your recent chats, then a new chat in each folder. Typed words match chats and also offer to start a chat with those words as the note; `cmux api-server add rate limits` starts a chat in that folder, and `cmux @<id> <message>` messages a chat.
+
 ## Configuration
 
 To change these, open Alfred Preferences, select Agent Chats for cmux under Workflows, and click Configure Workflow.
@@ -43,6 +45,7 @@ To change these, open Alfred Preferences, select Agent Chats for cmux under Work
 |---|---|---|
 | New Chat Keyword | `agent` | Starts a chat. |
 | Search Keyword | `chats` | Finds, opens or messages a chat. |
+| Everything Keyword | `cmux` | Chats and folders in one list. |
 | Projects Folder | none, required | Each folder inside it is a project. |
 | More Folders | empty | Other project folders, one path per line. |
 | Agents | all four on | Uncheck the agents you don't use: their modifier key stops working and their chats leave the `chats` list. |

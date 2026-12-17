@@ -6,6 +6,7 @@ Alfred runs this file with /usr/bin/python3 (Python 3.9, standard library only).
 Modes (argv[1]):
   new <query>     Script Filter for the new-chat keyword: one row per project folder for the note
   chats <query>   Script Filter for the chat keyword: open and recent chats; "@<id> <message>" sends
+  both <query>    Script Filter for the cmux keyword: chats and folders together
   act             runs the row Alfred picked; the row's variables say what to do
   refresh         rebuilds the cached list of recent chats (started in the background by `chats`)
 
@@ -556,6 +557,25 @@ def chat_items(query, rows):
     return [chat_row(r) for r in hits[:40]]
 
 
+def both_items(query, rows):
+    """The cmux keyword: chats and folders in one list. "@<id> msg" messages a chat, "<folder> msg" starts one there."""
+    q = query.lstrip()
+    if q.startswith("@"):
+        return chat_items(q, rows)
+    first, _, rest = q.partition(" ")
+    if first and any(slug(f) == first.lower() for f in project_folders()) and (rest.strip() or query.endswith(" ")):
+        return new_items(query, rows)
+    if not q:
+        opener = {"title": "Open cmux", "subtitle": "Below: your recent chats, then a new chat in each folder", "arg": "open",
+                  "variables": {"action": "open_cmux"}, "valid": True, "uid": "open-cmux"}
+        chats = [chat_row(r) for r in rows[:8]]
+        return [opener] + chats + new_items("", rows)[:12]
+    words = q.lower().split()
+    text = lambda r: " ".join((r["title"], tilde(r["cwd"]), label(r["agent"]), r["id"])).lower()
+    hits = [chat_row(r) for r in rows if all(w in text(r) for w in words)][:12]
+    return hits + new_items(query, rows)[:6]
+
+
 def script_filter(mode, query):
     out = {"items": [], "skipknowledge": True}
     try:
@@ -564,6 +584,14 @@ def script_filter(mode, query):
             out["items"] = new_items(query, rows + list(load_json(SEEN_CACHE, {}).values()))
             if not cmux_path():
                 out["items"] = [error_item(CmuxError("missing"))] + out["items"]
+        elif mode == "both":
+            if not enabled_agents():
+                return {"items": [NO_AGENTS], "skipknowledge": True}
+            rows, loading = all_chats()
+            rows = [r for r in rows if r["agent"] in enabled_agents()]
+            out["items"] = both_items(query, rows)
+            if loading:
+                out["rerun"] = 1
         else:
             if not enabled_agents():
                 return {"items": [NO_AGENTS], "skipknowledge": True}
@@ -784,7 +812,7 @@ def act():
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     arg = sys.argv[2] if len(sys.argv) > 2 else ""
-    if mode in ("new", "chats"):
+    if mode in ("new", "chats", "both"):
         print(json.dumps(script_filter(mode, arg)))
     elif mode == "act":
         out = act()
@@ -801,7 +829,7 @@ def main():
             except OSError:
                 pass
     else:
-        sys.exit("usage: agentchats.py new|chats <query> | act | refresh")
+        sys.exit("usage: agentchats.py new|chats|both <query> | act | refresh")
 
 
 if __name__ == "__main__":

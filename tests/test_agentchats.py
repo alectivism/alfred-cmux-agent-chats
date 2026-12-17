@@ -142,6 +142,20 @@ class Folders(unittest.TestCase):
             self.assertEqual(ac.new_items("hi")[0]["title"], "Turn on at least one agent")
             self.assertEqual(ac.script_filter("chats", "")["items"][0]["title"], "Turn on at least one agent")
 
+    def test_cmux_keyword_lists_chats_and_folders(self):
+        chat = {"key": "claude:11111111-aaaa", "agent": "claude", "id": "11111111-aaaa", "title": "Fix login",
+                "cwd": os.path.join(self.tmp, "other"), "ts": 100}
+        items = ac.both_items("", [chat])
+        self.assertEqual([i["title"] for i in items[:2]], ["Open cmux", "Fix login"])
+        self.assertTrue(any(i.get("variables", {}).get("action") == "new" for i in items))
+        items = ac.both_items("login", [chat])
+        self.assertEqual(items[0]["title"], "Fix login")
+        self.assertEqual(items[1]["variables"]["note"], "login", "typed words can also start a chat")
+        items = ac.both_items("alpha fix the tests", [chat])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["variables"]["note"], "fix the tests")
+        self.assertEqual(ac.both_items("@11111111 hi", [chat])[0]["variables"]["message"], "hi")
+
     def test_owner_is_the_deepest_configured_folder(self):
         folders = [os.path.join(self.tmp, "projects"), os.path.join(self.tmp, "projects", "alpha")]
         self.assertEqual(ac.owner(os.path.join(self.tmp, "projects", "alpha", "src"), folders), folders[1])

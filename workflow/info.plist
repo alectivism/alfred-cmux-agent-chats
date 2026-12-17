@@ -153,6 +153,72 @@
 				<false/>
 			</dict>
 		</array>
+		<key>A6E47C4A-0000-4000-8000-000000000007</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>262144</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>131072</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A6E47C4A-0000-4000-8000-000000000008</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A6E47C4A-0000-4000-8000-000000000007</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>Alec Foster</string>
@@ -309,6 +375,55 @@
 		<dict>
 			<key>config</key>
 			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:both_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Reading chats…</string>
+				<key>script</key>
+				<string>/usr/bin/python3 ./agentchats.py both "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Recent chats and new chats in one list</string>
+				<key>title</key>
+				<string>Agent chats in cmux</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A6E47C4A-0000-4000-8000-000000000007</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
 				<key>action</key>
 				<integer>0</integer>
 				<key>argument</key>
@@ -364,6 +479,35 @@
 			<key>version</key>
 			<integer>2</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>A6E47C4A-0000-4000-8000-000000000008</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>## Setup
@@ -397,9 +541,11 @@ After &lt;kbd&gt;⇥&lt;/kbd&gt;, type the message and press &lt;kbd&gt;↩&lt;/
 
 ![Messaging a chat](images/message.png)
 
+Do both from one list via the `cmux` keyword. With nothing typed it shows Open cmux, your recent chats, then a new chat in each folder. Type words to match chats and to start a chat with those words as its note, start with a folder's name to start a chat there, or start with `@` to message a chat.
+
 Configure the Hotkeys for faster triggering.
 
-Project folders, which agents you use, the default agent, extra arguments for each agent, and where new tabs open are set in the Workflow’s Configuration. Uncheck an agent you don’t use and its key and chats disappear.
+All three keywords, project folders, which agents you use, the default agent, extra arguments for each agent, and where new tabs open are set in the Workflow’s Configuration. Uncheck an agent you don’t use and its key and chats disappear.
 </string>
 	<key>uidata</key>
 	<dict>
@@ -422,14 +568,14 @@ Project folders, which agents you use, the default agent, extra arguments for ea
 			<key>xpos</key>
 			<integer>480</integer>
 			<key>ypos</key>
-			<integer>130</integer>
+			<integer>220</integer>
 		</dict>
 		<key>A6E47C4A-0000-4000-8000-000000000004</key>
 		<dict>
 			<key>xpos</key>
 			<integer>700</integer>
 			<key>ypos</key>
-			<integer>130</integer>
+			<integer>220</integer>
 		</dict>
 		<key>A6E47C4A-0000-4000-8000-000000000005</key>
 		<dict>
@@ -444,6 +590,20 @@ Project folders, which agents you use, the default agent, extra arguments for ea
 			<integer>30</integer>
 			<key>ypos</key>
 			<integer>220</integer>
+		</dict>
+		<key>A6E47C4A-0000-4000-8000-000000000007</key>
+		<dict>
+			<key>xpos</key>
+			<integer>230</integer>
+			<key>ypos</key>
+			<integer>400</integer>
+		</dict>
+		<key>A6E47C4A-0000-4000-8000-000000000008</key>
+		<dict>
+			<key>xpos</key>
+			<integer>30</integer>
+			<key>ypos</key>
+			<integer>400</integer>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -489,6 +649,27 @@ Project folders, which agents you use, the default agent, extra arguments for ea
 			<string>textfield</string>
 			<key>variable</key>
 			<string>chats_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>cmux</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Chats and folders in one list: pick a chat, or type a folder name and a note to start one.</string>
+			<key>label</key>
+			<string>Everything Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>both_keyword</string>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -775,7 +956,7 @@ Project folders, which agents you use, the default agent, extra arguments for ea
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/alectivism/alfred-cmux-agent-chats</string>
 </dict>

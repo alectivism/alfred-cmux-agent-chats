@@ -14,14 +14,14 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WF = os.path.join(HERE, "workflow")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 BUNDLE = "com.alecfoster.cmux-agent-chats"
 NAME = "Agent Chats for cmux"
 WEBSITE = "https://github.com/alectivism/alfred-cmux-agent-chats"
 PY = "/usr/bin/python3 ./agentchats.py"
 CMD, ALT, CTRL, SHIFT = 1048576, 524288, 262144, 131072
 U = {k: f"A6E47C4A-0000-4000-8000-{i:012d}" for i, k in enumerate(
-    ["new", "chats", "act", "notify", "hot_new", "hot_chats"], start=1)}
+    ["new", "chats", "act", "notify", "hot_new", "hot_chats", "both", "hot_both"], start=1)}
 
 
 def script_filter(uid, keyword_var, mode, title, subtext, running):
@@ -53,6 +53,7 @@ def text(var, label, default, description, required=True):
 CONFIG = [
     text("new_keyword", "New Chat Keyword", "agent", "Type this, then what you want done."),
     text("chats_keyword", "Search Keyword", "chats", "Type this to find, open or message a chat."),
+    text("both_keyword", "Everything Keyword", "cmux", "Chats and folders in one list: pick a chat, or type a folder name and a note to start one."),
     {"type": "filepicker", "variable": "projects_folder", "label": "Projects Folder",
      "description": "Each folder inside it is a project you can start a chat in.",
      "config": {"default": "", "filtermode": 1, "placeholder": "~/Projects", "required": True}},
@@ -91,7 +92,8 @@ def build():
         {"uid": U["notify"], "type": "alfred.workflow.output.notification", "version": 1,
          "config": {"lastpathcomponent": False, "onlyshowifquerypopulated": True, "removeextension": False,
                     "text": "{query}", "title": NAME}},
-        hotkey(U["hot_new"]), hotkey(U["hot_chats"]),
+        script_filter(U["both"], "both_keyword", "both", "Agent chats in cmux", "Recent chats and new chats in one list", "Reading chats…"),
+        hotkey(U["hot_new"]), hotkey(U["hot_chats"]), hotkey(U["hot_both"]),
     ]
     mods = [0, CMD, ALT, CTRL, SHIFT]
     info = {
@@ -99,10 +101,12 @@ def build():
         "description": "Start, find and message Claude Code, Codex, Antigravity and Grok chats in cmux",
         "category": "Productivity", "readme": readme, "objects": objects, "disabled": False,
         "connections": {U["new"]: [link(U["act"], m) for m in mods], U["chats"]: [link(U["act"], m) for m in mods],
+                        U["both"]: [link(U["act"], m) for m in mods], U["hot_both"]: [link(U["both"])],
                         U["act"]: [link(U["notify"])], U["hot_new"]: [link(U["new"])], U["hot_chats"]: [link(U["chats"])]},
         "uidata": {U["hot_new"]: {"xpos": 30, "ypos": 40}, U["new"]: {"xpos": 230, "ypos": 40},
                    U["hot_chats"]: {"xpos": 30, "ypos": 220}, U["chats"]: {"xpos": 230, "ypos": 220},
-                   U["act"]: {"xpos": 480, "ypos": 130}, U["notify"]: {"xpos": 700, "ypos": 130}},
+                   U["hot_both"]: {"xpos": 30, "ypos": 400}, U["both"]: {"xpos": 230, "ypos": 400},
+                   U["act"]: {"xpos": 480, "ypos": 220}, U["notify"]: {"xpos": 700, "ypos": 220}},
         "userconfigurationconfig": CONFIG, "variablesdontexport": [],
     }
     with open(os.path.join(WF, "info.plist"), "wb") as f:

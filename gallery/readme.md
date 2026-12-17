@@ -29,6 +29,8 @@ After <kbd>⇥</kbd>, type the message and press <kbd>↩</kbd> to send it witho
 
 ![Messaging a chat](images/message.png)
 
+Do both from one list via the `cmux` keyword. With nothing typed it shows Open cmux, your recent chats, then a new chat in each folder. Type words to match chats and to start a chat with those words as its note, start with a folder's name to start a chat there, or start with `@` to message a chat.
+
 Configure the Hotkeys for faster triggering.
 
-Project folders, which agents you use, the default agent, extra arguments for each agent, and where new tabs open are set in the Workflow’s Configuration. Uncheck an agent you don’t use and its key and chats disappear.
+All three keywords, project folders, which agents you use, the default agent, extra arguments for each agent, and where new tabs open are set in the Workflow’s Configuration. Uncheck an agent you don’t use and its key and chats disappear.
