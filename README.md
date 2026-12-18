@@ -78,7 +78,7 @@ python3 assets/make_icon.py                        # redraws the icon (needs Pil
 
 ## AI disclosure
 
-I wrote this workflow with Claude Code, Anthropic's coding agent. It started as my own launcher for the same job, and this public version was rewritten from it with Claude Code.
+I designed this workflow, and Claude Code, Anthropic's coding agent, wrote most of its code. It started as my own launcher, which I use every day in cmux, and this public version was rewritten from it.
 
 ## License
 
